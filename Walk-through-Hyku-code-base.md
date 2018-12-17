@@ -1,3 +1,6 @@
+## Hyku code base
+https://github.com/samvera-labs/hyku/tree/b80279215a0349e4d1a58d20cf4d7319c3def0d2
+
 Hyku uses the following gems
   * Blacklight <br/>
     for UI search and display <br/>
