@@ -1,4 +1,3 @@
-## Walk through Hyku code base
 Hyku uses the following gems
   * Blacklight <br/>
     for UI search and display <br/>
@@ -61,9 +60,9 @@ bundle exec sidekiq
     ```
 
 
-## Actions for next meeting
+## Next steps
 
-1. Demo the following tomorrow
+1. Demo the following
    * Hyku with multi tenant enabled
       * Create a super admin user
    * generate a new work type (generate Dataset interactively)
@@ -71,5 +70,5 @@ bundle exec sidekiq
       * Index the fields
       * Add a view
 
-2. Ask in Slack - How is mem-cache used in Hyku?
+2. How is memcache used in Hyku?
 
