@@ -75,3 +75,4 @@ bundle exec sidekiq
 
 2. How is memcache used in Hyku?
 
+3. [Add a new workflow in Hyku](https://github.com/CottageLabs/hyku_dive_in/wiki/Creating-a-new-workflow-in-Hyku)
