@@ -73,7 +73,7 @@ rails generate hyrax:work Dataset
       ```
 
 ## questions
- * How to displaying multiple fields in edit form? The default seems to be for a single valued field
+ * How to display a multi-valued field in the edit form? The default seems to be for a single valued field
  * Displaying facets in search - id versus term
 
 ## Next steps
