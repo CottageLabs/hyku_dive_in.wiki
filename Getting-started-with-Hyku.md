@@ -17,9 +17,9 @@ bundle exec rake hyku:superadmin:grant[email_address_used_for_sign_up]
 ```
 
 ## Setup solr_wrapper
-[solr_wrapper](https://github.com/cbeer/solr_wrapper) will by default download to tmp within your rails project and use tmp as the instance dir. If you would like to move this out of tmp, add these lines to your .solr_wrapper config file
-    ```
-    instance_dir: 'solr'
-    download_dir: 'tmp'
-    ```
+[solr_wrapper](https://github.com/cbeer/solr_wrapper) will by default download to tmp within your rails project and use tmp as the instance dir. If you would like to move this out of tmp, add these lines to your _.solr_wrapper_ config file
+```
+instance_dir: 'solr'
+download_dir: 'tmp'
+```
 if the path is relative, you are referring to a folder within the rails project. You can give the full path, for example /opt/solr
