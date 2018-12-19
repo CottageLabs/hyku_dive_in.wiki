@@ -72,6 +72,10 @@ rails generate hyrax:work Dataset
       <%= presenter.attribute_to_html(:alternate_id) %>
       ```
 
+## questions
+ * How to displaying multiple fields in edit form? The default seems to be for a single valued field
+ * Displaying facets in search - id versus term
+
 ## Next steps
  * Generate the Datacite dataset work type
     https://schema.datacite.org/meta/kernel-4.1/doc/DataCite-MetadataKernel_v4.1.pdf <br/>
