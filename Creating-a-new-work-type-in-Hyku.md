@@ -1,10 +1,4 @@
-## To create a super admin user in Hyku
-https://github.com/samvera-labs/hyku/wiki/Create-super-admin-user <br/>
-Sign up a user in hyku <br/>
-```
-bundle exec rake hyku:superadmin:grant[email_address_used_for_sign_up]
-```
-## To create a new work, index and create views
+## To create a new work type, index and create views
 
 1. Generate a new work type
 ```
