@@ -15,3 +15,5 @@ To get started with Hyku
     ```
     bundle exec rake hyku:superadmin:grant[email_address_used_for_sign_up]
     ```
+
+ * How to install solr so it's permanent (outside of solr_wrapper)
