@@ -8,3 +8,10 @@ To get started with Hyku
     2. Use [vagrant](https://github.com/samvera-labs/hyku#with-vagrant)
     3. Use [docker](https://github.com/samvera-labs/hyku#with-docker) - I use docker for my development and share my dev environment with docker. If you are not comfortable developing with docker, You could go half way and run rails alone interactively, but all of the other components using docker.
     4. Develop on [AWS](https://github.com/samvera-labs/hyku#on-aws)
+
+ * Create a super admin user in Hyku <br/>
+    https://github.com/samvera-labs/hyku/wiki/Create-super-admin-user <br/>
+    Sign up a user in hyku <br/>
+    ```
+    bundle exec rake hyku:superadmin:grant[email_address_used_for_sign_up]
+    ```
