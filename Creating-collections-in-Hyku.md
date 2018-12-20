@@ -12,7 +12,9 @@ In the works dashboard, select works, click on add to collection. I had to type 
 Currently collections seem to be private and there is no ability to modify it in the edit UI.
 
 ## Admin Sets
-You can assign workflows to admin sets, choose a few visibility settings and assign users
+You can assign workflows to admin sets, choose a few visibility settings and assign users.
+
+The link to admin sets seems to be missing in the dashboard.
 
 ### View Admin Set
 http://repo1.localhost:8080/admin/admin_sets/
