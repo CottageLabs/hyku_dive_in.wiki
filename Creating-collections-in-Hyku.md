@@ -1,10 +1,15 @@
 ## Collections
-### Create collections
+### View collections
+http://repo1.localhost:8080/dashboard/my/collections?locale=en
 
+### Create collections
+http://repo1.localhost:8080/dashboard/collections/new?locale=en&collection_type_id=1
 
 ### Assign works to collections
+In the works dashboard, select works, click on add to collection. I had to type in the full name of my collection before it appeared in the auto complete.
 
-### Making collections public
+### Change collection visibility settings
+Currently collections seem to be private and there is no ability to modify it in the edit UI.
 
 ## Admin Sets
 You can assign workflows to admin sets, choose a few visibility settings and assign users
