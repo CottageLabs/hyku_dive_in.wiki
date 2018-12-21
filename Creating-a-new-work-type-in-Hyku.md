@@ -82,4 +82,6 @@ rails generate hyrax:work Dataset
     See this implemented in [Willow](https://github.com/CottageLabs/willow/tree/master/willow) (a Hyrax project)
       * Model - https://github.com/CottageLabs/willow/blob/master/willow/app/models/dataset.rb
         The model refers to a few nested fields (a field containing a list of sub fields), with classes defined for each of them in https://github.com/CottageLabs/willow/tree/master/willow/app/models/concerns
+      * Edit -
       * View - https://github.com/CottageLabs/willow/tree/master/willow/app/views/hyrax/datasets. This uses custom renderers defined in https://github.com/CottageLabs/willow/tree/master/willow/app/renderers
+      * Javascript - 
