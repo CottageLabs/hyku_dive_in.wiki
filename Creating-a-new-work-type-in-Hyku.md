@@ -14,7 +14,8 @@ rails generate hyrax:work Dataset
     ```
 
 3. Add field to the indexer and catalog_controller
-    * You would need to add to the indexer, only if you haven't indexed in the model. We can skip this step.
+    * You would need to add to the indexer, only if you haven't indexed in the model. We can skip this step. <br/>
+      The [default set of descriptors for indexing](https://github.com/samvera/active_fedora/blob/master/lib/active_fedora/indexing/default_descriptors.rb) is described in active fedora
     * Catalog controller - app/controllers/catalog_controller <br/>
       Here you can add the field to the list of indexed fields, show fields and search fields
       ```
@@ -28,7 +29,7 @@ rails generate hyrax:work Dataset
         }
       end
       ```
-      We have only indexed and stored are field in our case. So we will not be adding to the list of faceted fields.
+      We have only indexed and stored the field in the model. So we will not be adding to the list of faceted fields in the catalog controller.
 
 
 4. Add fields to the work type form <br/>
