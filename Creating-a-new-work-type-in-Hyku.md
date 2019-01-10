@@ -7,14 +7,50 @@ rails generate hyrax:work Dataset
 ### Create the model
 2. Add fields to the work type model
     * Modify the model - app/models/dataset.rb
-    ```
-    property :alternate_id, predicate: ::RDF::Vocab::IANA.alternate, multiple: false do |index|
-      index.as :stored_searchable
-    end
-    ```
+        ```
+        property :alternate_id, predicate: ::RDF::Vocab::IANA.alternate, multiple: false do |index|
+          index.as :stored_searchable
+        end
+        ```
+    * The field could also point to another class, if you want a field to be made of a number of sub fields. I call this complex/ nested fields. lets add a person field as an example
+       ```
+       property :complex_person, predicate: ::RDF::Vocab::SIOC.has_creator, class_name:"ComplexPerson"
+       ```
+       We would need to define this class. I usually add these as a model concern in app/models/concerns/complex_person.rb
+      ```
+        class ComplexPerson < ActiveTriples::Resource
+          include CommonMethods
+
+          configure type: ::RDF::Vocab::FOAF.Person
+          property :first_name, predicate: ::RDF::Vocab::FOAF.givenName
+          property :last_name, predicate: ::RDF::Vocab::FOAF.familyName
+          property :name, predicate: ::RDF::Vocab::VCARD.hasName
+          property :role, predicate: ::RDF::Vocab::MODS.roleRelationship
+          property :affiliation, predicate: ::RDF::Vocab::VMD.affiliation
+          property :complex_identifier, predicate: ::RDF::Vocab::MODS.identifierGroup,
+                    class_name:"ComplexIdentifier"
+          accepts_nested_attributes_for :complex_identifier
+          property :uri, predicate: ::RDF::Vocab::Identifiers.uri
+
+
+          ## Necessary to get AT to create hash URIs.
+          def initialize(uri, parent)
+            if uri.try(:node?)
+              uri = RDF::URI("#person#{uri.to_s.gsub('_:', '')}")
+            elsif uri.start_with?("#")
+              uri = RDF::URI(uri)
+            end
+            super
+          end
+
+        end
+        ```
+        This class includes [CommonMethods](https://github.com/CottageLabs/willow/blob/master/willow/app/models/concerns/common_methods.rb) which is defined here <br/><br/>
+        You may also need to add an override to fix a Hyrax error encountered with creating and destroying nested objects with a blank node. Create a file in [config/initializers/work_form_override.rb](https://github.com/CottageLabs/willow/blob/master/willow/config/initializers/work_form_override.rb)
+
 ### Index the fields defined in the model, so they can be searched
 3. Add field to the indexer
-    * You would need to add to the indexer, only if you haven't indexed in the model. We can skip this step. <br/>
+    * You have the option of either adding the logic for indexing in the model or in the indexer. In the above code snippet we have it included in the model.
       The [default set of descriptors for indexing](https://github.com/samvera/active_fedora/blob/master/lib/active_fedora/indexing/default_descriptors.rb) is described in active fedora
     * if you have defined a complex field, you would need to add an indexer for it
 
