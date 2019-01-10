@@ -59,10 +59,8 @@ rails generate hyrax:work Dataset
         </div>
         ```
         I then create the input field for it at app/inputs/nested_person_input.rb. See [link](https://github.com/CottageLabs/willow/blob/master/willow/app/inputs/person_statement_input.rb) for the code example. In our case this file would need to be named nested_person_input.rb and the class name NestedPersonInput <br/><br/>
-        This file inherits from [nested_attributes_input.rb](https://github.com/CottageLabs/willow/blob/master/willow/app/inputs/nested_attributes_input.rb) where we have methods to build the field, add a row, generate the appropriate id and name for each new row and to be able to delete them all if needed. <br/>
-        You also would need to javascript that handles adding of another person and destroying a person, which uses the classes and data attributes in the field. See [manage_repeating_nested_fields.js](https://github.com/CottageLabs/willow/blob/master/willow/app/assets/javascripts/manage_repeating_nested_fields.js) and [nested_field_manager.js](https://github.com/CottageLabs/willow/blob/master/willow/app/assets/javascripts/nested_field_manager.js)
-
-
+        This file inherits from [nested_attributes_input.rb](https://github.com/CottageLabs/willow/blob/master/willow/app/inputs/nested_attributes_input.rb) where we have methods to build the field, add a row, generate the appropriate id and name for each new row and to be able to delete them all if needed. <br/><br/>
+        You also would need the JavaScript that handles adding of nested fields and destroying them, which uses the classes and data attributes used when building the field. See [manage_repeating_nested_fields.js](https://github.com/CottageLabs/willow/blob/master/willow/app/assets/javascripts/manage_repeating_nested_fields.js) and [nested_field_manager.js](https://github.com/CottageLabs/willow/blob/master/willow/app/assets/javascripts/nested_field_manager.js)
 
 ### Work on the views for the model
 5. Add the fields to the catalog controller so it appears on the search page
