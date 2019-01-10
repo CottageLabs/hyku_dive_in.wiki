@@ -20,26 +20,49 @@ rails generate hyrax:work Dataset
 
 ### Create a form for the model
 4. Add fields to the work type form <br/>
-    Add the field to the list of terms in the form (app/forms/hyrax/dataset_form.rb)
-    ```
-    self.terms += [:resource_type, :alternate_id]
-    ```
-    create a new edit field for it if you want it to be displayed as something other than a text field. The default is a text field. <br/>
+    * Add the field to the list of terms in the form (app/forms/hyrax/dataset_form.rb)
+        ```
+        self.terms += [:resource_type, :alternate_id]
+        ```
+    * create a new edit field for it if you want it to be displayed as something other than a text field. The default is a text field. <br/>
     For example, to display a field as a url field <br>
-    ```
-    # app/views/records/edit_fields/_alternate_id.html.erb
-    <div class="multi_value">
-      <%= f.input :alternate_id,
-        as: :url,
-        required: f.object.required?(:alternate_id)
-      %>
-    </div>
-    ```
-    Hyrax uses hydra-editor which uses simple forms<br/>
-    https://github.com/samvera/hydra-editor<br/>
-    https://github.com/plataformatec/simple_form<br/>
-    Input types available: <br/>
-    https://github.com/plataformatec/simple_form#available-input-types-and-defaults-for-each-column-type
+        ```
+        # app/views/records/edit_fields/_alternate_id.html.erb
+        <div class="multi_value">
+          <%= f.input :alternate_id,
+            as: :url,
+            required: f.object.required?(:alternate_id)
+          %>
+        </div>
+        ```
+    * Hyrax uses hydra-editor which uses simple forms<br/>
+      https://github.com/samvera/hydra-editor<br/>
+      https://github.com/plataformatec/simple_form<br/>
+    * Input types available: <br/>
+      https://github.com/plataformatec/simple_form#available-input-types-and-defaults-for-each-column-type
+    * You could create a new input type if needed. This would be needed for nested fields. For example, I created an edit field for a field called _complex_person_, and I use the input type as _nested_person_ as I want the field to display multiple sub-fields
+        ```
+        # app/views/records/edit_fields/_complex_person.rb
+        <div class="multi-nested">
+          <%= f.input :complex_person,
+            as: :nested_person,
+            input_html: {
+              class: '',
+              data: {name: :complex_person}
+            },
+            required: f.object.required?(:complex_person)
+          %>
+          <button type="button" class="btn btn-link add">
+            <span class="glyphicon glyphicon-plus"></span>
+            <span class="controls-add-text">Add another person</span>
+          </button>
+        </div>
+        ```
+        I then create the input field for it at app/inputs/nested_person_input.rb. See [link](https://github.com/CottageLabs/willow/blob/master/willow/app/inputs/person_statement_input.rb) for the code example. In our case this file would need to be named nested_person_input.rb and the class name NestedPersonInput <br/><br/>
+        This file inherits from [nested_attributes_input.rb](https://github.com/CottageLabs/willow/blob/master/willow/app/inputs/nested_attributes_input.rb) where we have methods to build the field, add a row, generate the appropriate id and name for each new row and to be able to delete them all if needed. <br/>
+        You also would need to javascript that handles adding of another person and destroying a person, which uses the classes and data attributes in the field. See [manage_repeating_nested_fields.js](https://github.com/CottageLabs/willow/blob/master/willow/app/assets/javascripts/manage_repeating_nested_fields.js) and [nested_field_manager.js](https://github.com/CottageLabs/willow/blob/master/willow/app/assets/javascripts/nested_field_manager.js)
+
+
 
 ### Work on the views for the model
 5. Add the fields to the catalog controller so it appears on the search page
