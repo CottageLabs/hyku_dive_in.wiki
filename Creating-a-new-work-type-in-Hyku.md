@@ -12,13 +12,38 @@ rails generate hyrax:work Dataset
           index.as :stored_searchable
         end
         ```
-    * The field could also point to another class, if you want a field to be made of a number of sub fields. I call this complex/ nested fields. lets add a person field as an example
+    * The field could also point to another class, if you want a field to be made of a number of sub fields. I call this complex / nested fields. lets add a person field as an example
        ```
        property :complex_person, predicate: ::RDF::Vocab::SIOC.has_creator, class_name:"ComplexPerson"
        ```
-       We would need to define this class. I usually add these as a model concern in app/models/concerns/complex_person.rb
-      ```
-        class ComplexPerson < ActiveTriples::Resource
+       You would need to tell rails to accept this property as a nested property. Add the following line to your model. <br>
+       _Note_: If you are including hyrax basic metadata, this line should be placed after that.
+       ```
+       accepts_nested_attributes_for :complex_person, reject_if: :person_blank, allow_destroy: true
+       ```
+       The above statement has validation - reject_if :person_blank which can be defined in app/models/concerns. <br/><br/>
+       ```
+       # app/models/concerns/complex_validation.rb
+       module ComplexValidation
+         extend ActiveSupport::Concern
+         included do
+           # person_blank
+           #   Requires first name or last name or name
+           resource_class.send(:define_method, :person_blank) do |attributes|
+             (Array(attributes[:first_name]).all?(&:blank?) &&
+             Array(attributes[:last_name]).all?(&:blank?) &&
+             Array(attributes[:name]).all?(&:blank?))
+           end
+         end
+       end
+       ```
+       Include this module in the dataset model
+       ```
+        include ComplexValidation
+       ```
+       We would need to define the class ComplexPerson. I usually add these as a model concern in app/models/concerns/complex_person.rb
+       ```
+       class ComplexPerson < ActiveTriples::Resource
           include CommonMethods
 
           configure type: ::RDF::Vocab::FOAF.Person
@@ -42,11 +67,10 @@ rails generate hyrax:work Dataset
             end
             super
           end
-
-        end
-        ```
-        This class includes [CommonMethods](https://github.com/CottageLabs/willow/blob/master/willow/app/models/concerns/common_methods.rb) which is defined here <br/><br/>
-        You may also need to add an override to fix a Hyrax error encountered with creating and destroying nested objects with a blank node. Create a file in [config/initializers/work_form_override.rb](https://github.com/CottageLabs/willow/blob/master/willow/config/initializers/work_form_override.rb)
+       end
+       ```
+       This class includes [CommonMethods](https://github.com/CottageLabs/willow/blob/master/willow/app/models/concerns/common_methods.rb) which is defined here <br/><br/>
+       You may need to add an override to fix a Hyrax error encountered with creating and destroying nested objects with a blank node. Create a file in [config/initializers/work_form_override.rb](https://github.com/CottageLabs/willow/blob/master/willow/config/initializers/work_form_override.rb)
 
 ### Index the fields defined in the model, so they can be searched
 3. Add field to the indexer
@@ -96,7 +120,7 @@ rails generate hyrax:work Dataset
         ```
         I then create the input field for it at app/inputs/nested_person_input.rb. See [link](https://github.com/CottageLabs/willow/blob/master/willow/app/inputs/person_statement_input.rb) for the code example. In our case this file would need to be named nested_person_input.rb and the class name NestedPersonInput <br/><br/>
         This file inherits from [nested_attributes_input.rb](https://github.com/CottageLabs/willow/blob/master/willow/app/inputs/nested_attributes_input.rb) where we have methods to build the field, add a row, generate the appropriate id and name for each new row and to be able to delete them all if needed. <br/><br/>
-        You also would need the JavaScript that handles adding of nested fields and destroying them, which uses the classes and data attributes used when building the field. See [manage_repeating_nested_fields.js](https://github.com/CottageLabs/willow/blob/master/willow/app/assets/javascripts/manage_repeating_nested_fields.js) and [nested_field_manager.js](https://github.com/CottageLabs/willow/blob/master/willow/app/assets/javascripts/nested_field_manager.js)
+        In addition to rendering the form, you need the JavaScript that handles adding of nested fields and destroying them in the form, which uses the classes and data attributes used when building the field. See [manage_repeating_nested_fields.js](https://github.com/CottageLabs/willow/blob/master/willow/app/assets/javascripts/manage_repeating_nested_fields.js) and [nested_field_manager.js](https://github.com/CottageLabs/willow/blob/master/willow/app/assets/javascripts/nested_field_manager.js)
 
 ### Work on the views for the model
 5. Add the fields to the catalog controller so it appears on the search page
